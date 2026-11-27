@@ -1,5 +1,5 @@
 # Original full-size source images (the site uses assets/images)
-Images/
+/Images/
 
 # Local tooling
 .claude/
