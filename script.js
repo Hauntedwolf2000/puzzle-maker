@@ -94,6 +94,9 @@ function allPuzzles() {
       cols: clamp(s.cols || d.cols, MIN_CUT, MAX_CUT),
       // Templates stay hidden until the admin shows them; admin uploads show right away
       hidden: s.hidden ?? !p.custom,
+      // player helpers the admin can switch off per puzzle (on by default)
+      peek: s.peek ?? true,
+      guide: s.guide ?? true,
     };
   });
 }
@@ -364,6 +367,13 @@ async function startGame(p) {
   $("#game-title").textContent = p.title;
   board.style.setProperty("--img", `url("${p.src}")`);
   peek.style.backgroundImage = `url("${p.src}")`;
+
+  // Only offer the helpers the admin allowed for this puzzle; guide always starts off
+  $("#btn-preview").classList.toggle("hidden", !p.peek);
+  guideBtn.classList.toggle("hidden", !p.guide);
+  guideBtn.setAttribute("aria-pressed", "false");
+  board.classList.remove("guide");
+  showPeek(false);
 
   buildPieces();
   showView("game");
@@ -860,6 +870,11 @@ function renderAdmin() {
       <div>
         <input class="title-in" type="text" />
         <div class="kind">${p.custom ? "Uploaded" : "Template"} · <span class="${p.hidden ? "st-off" : "st-on"}">${p.hidden ? "Hidden from players" : "Visible to players"}</span></div>
+        <div class="helps">
+          <span>Player help:</span>
+          <label class="switch"><input type="checkbox" class="opt-peek" /><i></i>Peek</label>
+          <label class="switch"><input type="checkbox" class="opt-guide" /><i></i>Guide</label>
+        </div>
       </div>
       <div class="cut"><span>Pieces</span></div>
       <div class="acts">
@@ -870,6 +885,19 @@ function renderAdmin() {
     item.querySelector(".thumb").style.backgroundImage = `url("${p.src}")`;
 
     const title = item.querySelector(".title-in");
+    const optPeek = item.querySelector(".opt-peek");
+    const optGuide = item.querySelector(".opt-guide");
+    optPeek.checked = p.peek;
+    optGuide.checked = p.guide;
+    optPeek.addEventListener("change", () => {
+      saveSettings(p.id, { peek: optPeek.checked });
+      toast(`Peek ${optPeek.checked ? "on" : "off"} for "${title.value}".`);
+    });
+    optGuide.addEventListener("change", () => {
+      saveSettings(p.id, { guide: optGuide.checked });
+      toast(`Guide ${optGuide.checked ? "on" : "off"} for "${title.value}".`);
+    });
+
     title.value = p.title;
     title.addEventListener("change", () => saveSettings(p.id, { title: title.value.trim() || p.title }));
 
