@@ -1,0 +1,8 @@
+# Original full-size source images (the site uses assets/images)
+Images/
+
+# Local tooling
+.claude/
+node_modules/
+Thumbs.db
+.DS_Store

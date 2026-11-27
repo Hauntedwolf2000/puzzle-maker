@@ -1,0 +1,13 @@
+{
+  "name": "Puzzle Maker",
+  "short_name": "Puzzle",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#17110d",
+  "theme_color": "#17110d",
+  "icons": [
+    { "src": "images/puzzle-1.jpg", "sizes": "1200x1200", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
